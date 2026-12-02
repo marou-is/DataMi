@@ -1,0 +1,130 @@
+{
+  "tables": [
+    {
+      "name": "customers",
+      "row_count": 6,
+      "columns": [
+        {
+          "name": "id",
+          "inferred_type": "numeric",
+          "looks_like_id": true,
+          "null_pct": 0.0,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "name": "name",
+          "inferred_type": "text",
+          "looks_like_id": false,
+          "null_pct": 0.0,
+          "sample_values": [
+            "Youssef Amrani",
+            "Fatima Zahra",
+            "  Karim Idrissi ",
+            "Nadia Bennani",
+            "Omar Tazi"
+          ]
+        },
+        {
+          "name": "status",
+          "inferred_type": "text",
+          "looks_like_id": false,
+          "null_pct": 0.0,
+          "sample_values": [
+            "Active",
+            "active",
+            "ACTIVE",
+            "Inactive"
+          ]
+        },
+        {
+          "name": "signup_date",
+          "inferred_type": "date",
+          "looks_like_id": false,
+          "null_pct": 0.0,
+          "sample_values": [
+            "2023-01-15",
+            "15/02/2023",
+            "2023-03-01",
+            "03-15-2023",
+            "2023-04-20"
+          ]
+        },
+        {
+          "name": "email",
+          "inferred_type": "text",
+          "looks_like_id": false,
+          "null_pct": 16.7,
+          "sample_values": [
+            "youssef@example.com",
+            "fatima@example.com",
+            "karim@example.com",
+            "omar@example.com"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "row_count": 5,
+      "columns": [
+        {
+          "name": "order_id",
+          "inferred_type": "numeric",
+          "looks_like_id": true,
+          "null_pct": 0.0,
+          "sample_values": [
+            "101",
+            "102",
+            "103",
+            "104",
+            "105"
+          ]
+        },
+        {
+          "name": "customer_id",
+          "inferred_type": "numeric",
+          "looks_like_id": true,
+          "null_pct": 0.0,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "99",
+            "4"
+          ]
+        },
+        {
+          "name": "amount",
+          "inferred_type": "numeric",
+          "looks_like_id": false,
+          "null_pct": 20.0,
+          "sample_values": [
+            "1,250.00",
+            "980.50",
+            "450",
+            "300"
+          ]
+        },
+        {
+          "name": "order_date",
+          "inferred_type": "date",
+          "looks_like_id": false,
+          "null_pct": 0.0,
+          "sample_values": [
+            "2023-05-01",
+            "2023-05-02",
+            "2023-05-03",
+            "2023-05-04",
+            "2023-05-05"
+          ]
+        }
+      ]
+    }
+  ]
+}

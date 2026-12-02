@@ -1,0 +1,92 @@
+[
+  {
+    "source_table": "customers",
+    "source_column": "id",
+    "target_table": null,
+    "target_column": null,
+    "transformation": "none",
+    "confidence": "low",
+    "reasoning": "No matching target field for customer ID",
+    "status": "proposed"
+  },
+  {
+    "source_table": "customers",
+    "source_column": "name",
+    "target_table": "res_partner",
+    "target_column": "name",
+    "transformation": "none",
+    "confidence": "high",
+    "reasoning": "Direct match between customer name and partner name",
+    "status": "proposed"
+  },
+  {
+    "source_table": "customers",
+    "source_column": "status",
+    "target_table": "res_partner",
+    "target_column": "active",
+    "transformation": "map \"Active\"/\"active\"/\"ACTIVE\" -> true, \"Inactive\" -> false",
+    "confidence": "high",
+    "reasoning": "Status maps directly to active/inactive flag",
+    "status": "proposed"
+  },
+  {
+    "source_table": "customers",
+    "source_column": "signup_date",
+    "target_table": "res_partner",
+    "target_column": "create_date",
+    "transformation": "samples show 3 formats \u2014 \"2023-01-15\" (already ISO), \"15/02/2023\" (DD/MM/YYYY), \"03-15-2023\" (MM-DD-YYYY) \u2014 detect which pattern each value matches and convert to ISO 8601",
+    "confidence": "high",
+    "reasoning": "Signup date maps to creation date with format conversion needed",
+    "status": "proposed"
+  },
+  {
+    "source_table": "customers",
+    "source_column": "email",
+    "target_table": "res_partner",
+    "target_column": "email",
+    "transformation": "none",
+    "confidence": "high",
+    "reasoning": "Direct match between customer email and partner email",
+    "status": "proposed"
+  },
+  {
+    "source_table": "orders",
+    "source_column": "order_id",
+    "target_table": "sale_order",
+    "target_column": "name",
+    "transformation": "none",
+    "confidence": "high",
+    "reasoning": "Order ID maps directly to order name",
+    "status": "proposed"
+  },
+  {
+    "source_table": "orders",
+    "source_column": "customer_id",
+    "target_table": "sale_order",
+    "target_column": "partner_id",
+    "transformation": "none",
+    "confidence": "high",
+    "reasoning": "Customer ID maps directly to partner ID",
+    "status": "proposed"
+  },
+  {
+    "source_table": "orders",
+    "source_column": "amount",
+    "target_table": "sale_order",
+    "target_column": "amount_total",
+    "transformation": "strip comma thousands separators (e.g. \"1,250.00\" -> 1250.00), then parse as decimal",
+    "confidence": "high",
+    "reasoning": "Amount maps directly to total order amount with potential comma parsing needed",
+    "status": "corrected"
+  },
+  {
+    "source_table": "orders",
+    "source_column": "order_date",
+    "target_table": "sale_order",
+    "target_column": "date_order",
+    "transformation": "samples show 1 format \u2014 \"2023-05-01\" (already ISO) \u2014 no conversion needed",
+    "confidence": "high",
+    "reasoning": "Order date maps directly to order date in ISO format",
+    "status": "proposed"
+  }
+]

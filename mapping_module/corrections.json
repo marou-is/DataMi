@@ -1,0 +1,10 @@
+[
+  {
+    "source_table": "orders",
+    "source_column": "amount",
+    "status": "corrected",
+    "target_table": "sale_order",
+    "target_column": "amount_total",
+    "transformation": "strip comma thousands separators (e.g. \"1,250.00\" -> 1250.00), then parse as decimal"
+  }
+]

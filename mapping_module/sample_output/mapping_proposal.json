@@ -1,0 +1,92 @@
+[
+  {
+    "source_table": "customers",
+    "source_column": "id",
+    "target_table": null,
+    "target_column": null,
+    "transformation": "none",
+    "confidence": "high",
+    "reasoning": "Internal source key, not a target field itself.",
+    "status": "proposed"
+  },
+  {
+    "source_table": "customers",
+    "source_column": "name",
+    "target_table": "res_partner",
+    "target_column": "name",
+    "transformation": "trim leading/trailing whitespace",
+    "confidence": "high",
+    "reasoning": "Direct name match.",
+    "status": "proposed"
+  },
+  {
+    "source_table": "customers",
+    "source_column": "status",
+    "target_table": "res_partner",
+    "target_column": "active",
+    "transformation": "map Active/active/ACTIVE -> true, Inactive -> false",
+    "confidence": "medium",
+    "reasoning": "Closest semantic match; casing is inconsistent in source.",
+    "status": "proposed"
+  },
+  {
+    "source_table": "customers",
+    "source_column": "signup_date",
+    "target_table": "res_partner",
+    "target_column": "create_date",
+    "transformation": "parse mixed date formats (YYYY-MM-DD, DD/MM/YYYY, DD-MM-YYYY) to ISO 8601",
+    "confidence": "high",
+    "reasoning": "Signup date maps to record creation date.",
+    "status": "proposed"
+  },
+  {
+    "source_table": "customers",
+    "source_column": "email",
+    "target_table": "res_partner",
+    "target_column": "email",
+    "transformation": "none",
+    "confidence": "high",
+    "reasoning": "Direct match.",
+    "status": "proposed"
+  },
+  {
+    "source_table": "orders",
+    "source_column": "order_id",
+    "target_table": "sale_order",
+    "target_column": "name",
+    "transformation": "cast to string",
+    "confidence": "medium",
+    "reasoning": "Order identifier maps to order reference.",
+    "status": "proposed"
+  },
+  {
+    "source_table": "orders",
+    "source_column": "customer_id",
+    "target_table": "sale_order",
+    "target_column": "partner_id",
+    "transformation": "remap via customer id lookup table built during load",
+    "confidence": "high",
+    "reasoning": "Foreign key to customer.",
+    "status": "proposed"
+  },
+  {
+    "source_table": "orders",
+    "source_column": "amount",
+    "target_table": "sale_order",
+    "target_column": "amount_total",
+    "transformation": "strip comma thousand separators, parse as decimal",
+    "confidence": "high",
+    "reasoning": "Direct amount match.",
+    "status": "proposed"
+  },
+  {
+    "source_table": "orders",
+    "source_column": "order_date",
+    "target_table": "sale_order",
+    "target_column": "date_order",
+    "transformation": "parse ISO date to datetime",
+    "confidence": "high",
+    "reasoning": "Direct date match.",
+    "status": "proposed"
+  }
+]

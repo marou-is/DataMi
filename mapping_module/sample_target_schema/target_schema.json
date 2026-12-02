@@ -1,0 +1,10 @@
+[
+  {"table": "res_partner", "column": "name", "type": "string", "required": true, "description": "Contact full name"},
+  {"table": "res_partner", "column": "email", "type": "string", "required": false, "description": "Primary email address"},
+  {"table": "res_partner", "column": "active", "type": "boolean", "required": true, "description": "Whether the contact is active (not archived)"},
+  {"table": "res_partner", "column": "create_date", "type": "datetime", "required": false, "description": "Record creation date, ISO 8601"},
+  {"table": "sale_order", "column": "name", "type": "string", "required": true, "description": "Order reference number"},
+  {"table": "sale_order", "column": "partner_id", "type": "integer", "required": true, "description": "Foreign key to res_partner"},
+  {"table": "sale_order", "column": "amount_total", "type": "decimal", "required": true, "description": "Total order amount"},
+  {"table": "sale_order", "column": "date_order", "type": "datetime", "required": true, "description": "Order date, ISO 8601"}
+]

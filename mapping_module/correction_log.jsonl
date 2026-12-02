@@ -1,0 +1,1 @@
+{"timestamp": "2026-08-08T21:59:44.345338+00:00", "source_column": "amount", "source_table": "orders", "llm_proposed_target": "sale_order.amount_total", "human_corrected_target": "sale_order.amount_total", "transformation": "strip comma thousands separators (e.g. \"1,250.00\" -> 1250.00), then parse as decimal"}
